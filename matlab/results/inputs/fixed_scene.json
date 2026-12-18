@@ -1,0 +1,1 @@
+[{"retry":0,"rng_seed":-1,"reason":"ok","generation":"固定示意场景，未使用随机数","obstacles":[{"id":1,"cx":40,"cy":8.75,"length":4.5,"width":1.9,"yaw":0},{"id":2,"cx":62,"cy":5.25,"length":4.5,"width":1.9,"yaw":0},{"id":3,"cx":80,"cy":1.75,"length":4.5,"width":1.9,"yaw":0},{"id":4,"cx":102,"cy":1.75,"length":4.5,"width":1.9,"yaw":0}]}]
