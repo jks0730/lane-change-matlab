@@ -1,0 +1,75 @@
+{
+  "name": "seed_8",
+  "seed": 8,
+  "resample_attempts": 1,
+  "resample_log": "第1次抽样通过全部检查",
+  "units": "SI: m, rad, s",
+  "road": {
+    "length": 120,
+    "width": 10.5,
+    "lane_count": 3,
+    "lane_width": 3.5,
+    "lane_centers": [
+      1.75,
+      5.25,
+      8.75
+    ]
+  },
+  "ego": {
+    "length": 4.5,
+    "width": 1.9,
+    "wheelbase": 2.7
+  },
+  "start": {
+    "x": 8,
+    "y": 8.75,
+    "psi": 0,
+    "v": 0
+  },
+  "goal": {
+    "x": 112,
+    "y": 1.75,
+    "psi": 0
+  },
+  "arrival": {
+    "x_min": 110.5,
+    "y_tol": 0.5,
+    "psi_tol": 0.5
+  },
+  "obstacles": [
+    {
+      "id": 1,
+      "cx": 27.36978087857736,
+      "cy": 1.75,
+      "length": 4.5,
+      "width": 1.9,
+      "yaw": 0
+    },
+    {
+      "id": 2,
+      "cx": 79.4335230584447,
+      "cy": 5.25,
+      "length": 4.5,
+      "width": 1.9,
+      "yaw": 0
+    },
+    {
+      "id": 3,
+      "cx": 23.66667412456774,
+      "cy": 8.75,
+      "length": 4.5,
+      "width": 1.9,
+      "yaw": 0
+    },
+    {
+      "id": 4,
+      "cx": 38.269688643617659,
+      "cy": 8.75,
+      "length": 4.5,
+      "width": 1.9,
+      "yaw": 0
+    }
+  ],
+  "n_obstacles": 4,
+  "note": "障碍为静态矩形：仅初始化随机，仿真过程中位置与形状不变"
+}
