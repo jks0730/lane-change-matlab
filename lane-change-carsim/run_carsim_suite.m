@@ -7,7 +7,7 @@ for seed=-1:9
  fprintf('CARSIM_SUITE seed=%d pass=%d lateral=%.4f speed=%.4f ax=%.3f ay=%.3f\n',...
  seed,m.pass,m.lat_rmse,m.speed_rmse,m.max_abs_a,m.max_abs_ay);
 end
-summary=struct2table(rows);writetable(summary,fullfile(root,'results','summary.csv'));
+summary=struct2table(rows);writetable(summary,fullfile(root,'results_aligned','summary.csv'));
 % Leave the editable model configured for the fixed course scene.
 model=lc_build_model(first);close_system(model,0);
 fprintf('CARSIM_SUITE_PASS %d/%d\n',sum(summary.pass),height(summary));

@@ -1,5 +1,9 @@
 # 三车道静态避障与定速跟踪
 
+**CarSim 联合仿真入口：** 进入 `lane-change-carsim`，核对 `integration/lc_config.m` 的安装目录和数据库后运行 `run_carsim`，再用 `run_carsim_suite` 复验 11 场。脚本生成本机 SLX 和 MAT；生成前请备份手动编辑的模型。`results/summary.csv` 是同学原版 120 m 的历史数据。新版道路 140 m、终点 (132,1.75)，末段 8 m 沿中心线；到达要求 x≥130.5 m、横向偏差≤0.20 m、航向偏差≤3° 且全车在路内，进入后结束，不要求停车。新结果写入 `results_aligned/`。`test_alignment` 只验证规划与简化模型，不能替代 CarSim 实测。
+
+以下为独立 MATLAB 基线说明。
+
 解压后将 MATLAB R2024b 当前目录设为本包 matlab 子目录，执行 `run_all`。只用基础 MATLAB。`run_all(false)` 跳过绘图。保留 results 原始目录，运行会更新 results/closed_loop，复跑前如需对比请先备份该子目录。run_p2 是独立建图实验，复现无需执行。Octave 11.3 命令为 `octave-cli -qf --eval "run_all"`，Windows 下需要图形桌面和英文临时路径。
 
 输入：results/fixed_scene、results/seeds 下的场景 JSON，以及 results/inputs 下由首次 Octave 实验冻结的完整抽样序列。跨平台随机数可能不同，因此逐一重新计算这些候选的路径，不读取历史轨迹或通过标记。候选耗尽时按 seed+1000×retry 再生成，最多重试 200 次。几何初筛与规划重试分别记录。固定布局不重采样。控制失败不触发重采样。

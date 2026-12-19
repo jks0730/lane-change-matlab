@@ -12,9 +12,16 @@ end
 reason='corridor'; if any(lo>hi), return; end
 % 起点航向固定；优先尝试水平收尾，空间不足时允许目标区内斜向到达。
 E=speye(n); D=diff(E); B=diff(D);
-for slope=[0 .36 .32 .38 .3]
+slopes=[0 .36 .32 .38 .3];
+if isfield(sc.params,'straight_tail'), slopes=0; end
+for slope=slopes
     lock=[1;2;n;n-1];
     val=[sc.start.y;sc.start.y;sc.goal.y;sc.goal.y+.25*slope];
+    if isfield(sc.params,'straight_tail')
+        % 在进入目标区前完成换道，保留整段中心线供控制器收敛。
+        tail=find(x>=sc.goal.x-sc.params.straight_tail);
+        lock=[1;2;tail]; val=[sc.start.y;sc.start.y;repmat(sc.goal.y,numel(tail),1)];
+    end
     for scale=[6 10 4 15]
         Q=D'*D+(scale/.25)^2*(B'*B);
         y=boxsolve(Q,lo,hi,lock,val); reason='box'; if isempty(y), continue; end

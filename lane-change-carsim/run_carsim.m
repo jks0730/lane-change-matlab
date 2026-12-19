@@ -14,8 +14,9 @@ else
   sc=data;sc.params=p;sc.ego.wheelbase=cfg.wheelbase;
  end
 end
+if ~strcmp(kind,'probe'), sc=align_goal(sc); end
 [cfg.path,cfg.raw_path,reason]=plan_path(sc);assert(~isempty(cfg.path),'Planner failed: %s',reason);
-folder=fullfile(root,'results',sc.name);if strcmp(kind,'probe'),folder=fullfile(root,'results','probe');end
+folder=fullfile(root,'results_aligned',sc.name);if strcmp(kind,'probe'),folder=fullfile(root,'results_aligned','probe');end
 cfg=lc_prepare_vehicle(cfg,sc,folder);model=lc_build_model(cfg);
 old=pwd;cleanup=onCleanup(@()cd(old));cd(cfg.database);
 timer=tic;simout=sim(model);runtime=toc(timer);
